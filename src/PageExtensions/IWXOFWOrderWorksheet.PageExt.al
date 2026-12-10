@@ -25,6 +25,28 @@ pageextension 51100 "IWX OFW Order Worksheet Ext" extends "IWX OFW Order Workshe
 
     actions
     {
+        modify(acCreatePicks_Promoted)
+        {
+            Visible = false;
+        }
+
+        modify(acSendToWorksheet_Promoted)
+        {
+            Visible = false;
+        }
+
+        modify(acSendToMovement_Promoted)
+        {
+            Visible = false;
+        }
+
+        addlast(Category_Process)
+        {
+            actionref(AdvancedLineFilter_Promoted; acAdvancedLineFilter)
+            {
+            }
+        }
+
         addfirst(Processing)
         {
             action(RefreshSelectedOrderCount)
