@@ -45,6 +45,10 @@ pageextension 51100 "IWX OFW Order Worksheet Ext" extends "IWX OFW Order Workshe
             actionref(AdvancedLineFilter_Promoted; acAdvancedLineFilter)
             {
             }
+
+            actionref(RefreshSelectedOrderCount_Promoted; RefreshSelectedOrderCount)
+            {
+            }
         }
 
         addfirst(Processing)
@@ -52,12 +56,14 @@ pageextension 51100 "IWX OFW Order Worksheet Ext" extends "IWX OFW Order Workshe
             action(RefreshSelectedOrderCount)
             {
                 ApplicationArea = All;
-                Caption = 'Refresh Selected Order Count';
+                Caption = 'Refresh Count';
                 Image = Refresh;
 
                 trigger OnAction()
                 begin
                     UpdateSelectedOrderCount();
+                    SkipOrderCountRecalculation := true;
+                    CurrPage.Update(false);
                 end;
             }
         }
@@ -65,12 +71,18 @@ pageextension 51100 "IWX OFW Order Worksheet Ext" extends "IWX OFW Order Workshe
 
     trigger OnAfterGetCurrRecord()
     begin
+        if SkipOrderCountRecalculation then begin
+            SkipOrderCountRecalculation := false;
+            exit;
+        end;
+
         UpdateSelectedOrderCount();
     end;
 
     var
         SelectedOrderCount: Integer;
         SelectedOrders: Record "IWX OFW Outbound Header Buffer" temporary;
+        SkipOrderCountRecalculation: Boolean;
 
     local procedure UpdateSelectedOrderCount()
     var
