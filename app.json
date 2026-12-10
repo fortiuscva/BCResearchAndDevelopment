@@ -16,6 +16,12 @@
           "name": "Order Fulfillment Worksheet",
           "publisher": "Insight Works",
           "version": "1.6.9694.1"
+        },
+        {
+          "id": "303d6ffb-a381-49e6-a79d-2abd08eda32e",
+          "name": "HairMax Customizations",
+          "publisher": "Adcirrus ERP",
+          "version": "26.0.0.52"
         }
   ],
   "screenshots": [],
