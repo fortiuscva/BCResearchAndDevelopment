@@ -1,0 +1,39 @@
+{
+  "id": "77876634-036e-49b2-af0c-45f72a6573e5",
+  "name": "BC ResearchAndDevelopment",
+  "publisher": "Default Publisher",
+  "version": "1.0.0.2",
+  "brief": "",
+  "description": "",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [
+        {
+          "id": "f4938bf6-4995-4143-bcb6-08bd55b7cf91",
+          "name": "Order Fulfillment Worksheet",
+          "publisher": "Insight Works",
+          "version": "1.6.9694.1"
+        }
+  ],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "29.0.0.0",
+  "idRanges": [
+    {
+      "from": 51100,
+      "to": 51149
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "17.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}
